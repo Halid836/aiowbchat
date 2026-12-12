@@ -42,6 +42,16 @@ jobs:
             exit 1
           fi
 
+      - name: Prevent duplicate version on PyPI
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          PKG_VERSION=$(python -I -c "import tomllib,pathlib; print(tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']['version'])")
+          echo "Checking if $PKG_VERSION already exists on PyPI..."
+          if python -I -m pip index versions aiowbchat 2>/dev/null | grep -q "$PKG_VERSION"; then
+            echo "::error::Version $PKG_VERSION already exists on PyPI. Bump version in pyproject.toml."
+            exit 1
+          fi
+
       - name: Build package
         run: |
           cd "$RUNNER_TEMP"
