@@ -29,4 +29,6 @@ jobs:
           python -m build "$GITHUB_WORKSPACE" --outdir "$GITHUB_WORKSPACE/dist"
 
       - name: Check package
-        run: python -m twine check dist/* 
+        run: |
+          cd /tmp
+          python -m twine check "$GITHUB_WORKSPACE"/dist/* 
