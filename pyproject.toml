@@ -25,5 +25,6 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 
-[tool.setuptools.packages.find]
-include = ["aiowbchat*"]
+[tool.setuptools]
+packages = ["aiowbchat", "aiowbchat.methods", "aiowbchat.types"]
+package-dir = { "aiowbchat" = ".", "aiowbchat.methods" = "methods", "aiowbchat.types" = "types" } 
