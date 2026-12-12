@@ -30,7 +30,7 @@ jobs:
       - name: Build package
         run: |
           cd /tmp
-          python -m build "$GITHUB_WORKSPACE"
+          python -m build "$GITHUB_WORKSPACE" --outdir "$GITHUB_WORKSPACE/dist" 
 
       - name: Check package
         run: python -m twine check dist/*
