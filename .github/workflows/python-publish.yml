@@ -1,34 +1,40 @@
-name: Build aiowbchat
+name: Build and Publish aiowbchat
 
 on:
   workflow_dispatch:
+  push:
+    tags:
+      - "v*"
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  publish:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Get source code
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install tools
         run: |
-          cd /tmp
           python -m pip install --upgrade pip
-          python -m pip install build twine setuptools wheel 
+          python -m pip install build twine setuptools wheel
 
       - name: Build package
-        run: |
-          cd /tmp
-          python -m build "$GITHUB_WORKSPACE" --outdir "$GITHUB_WORKSPACE/dist"
+        run: python -m build
 
       - name: Check package
-        run: |
-          cd /tmp
-          python -m twine check "$GITHUB_WORKSPACE"/dist/* 
+        run: python -m twine check dist/*
+
+      - name: Publish to PyPI
+        env:
+          TWINE_USERNAME: __token__
+          TWINE_PASSWORD: ${{ secrets.PYPI_API_TOKEN }}
+        run: python -m twine upload dist/* 
